@@ -1,4 +1,4 @@
-# resolve-nvcuda-stub
+# davinci-resolve-21-nvcuda-fix-for-amd-gpu
 
 > Fix for DaVinci Resolve 21 on Windows not starting on AMD Radeon / Intel GPUs (no NVIDIA driver) with "The code execution cannot proceed because nvcuda.dll was not found" or "The procedure entry point cuMemAddressReserve could not be located in the dynamic link library ...\DaVinci Resolve\ggml-cuda.dll". Provides an open-source stub nvcuda.dll (MIT) that lets Resolve start; then GPU Processing Mode can be set to OpenCL.
 
@@ -11,9 +11,9 @@ Key facts:
 - Unofficial; not affiliated with Blackmagic Design or NVIDIA.
 
 ## Docs
-- [README](https://github.com/DanShepherd27/resolve-nvcuda-stub/blob/main/README.md): full guide, FAQ, limitations
-- [Latest release](https://github.com/DanShepherd27/resolve-nvcuda-stub/releases/latest): prebuilt nvcuda.dll + SHA-256, built by GitHub Actions
+- [README](https://github.com/DanShepherd27/davinci-resolve-21-nvcuda-fix-for-amd-gpu/blob/main/README.md): full guide, FAQ, limitations
+- [Latest release](https://github.com/DanShepherd27/davinci-resolve-21-nvcuda-fix-for-amd-gpu/releases/latest): prebuilt nvcuda.dll + SHA-256, built by GitHub Actions
 
 ## Source
-- [src/nvcuda_stub.c](https://github.com/DanShepherd27/resolve-nvcuda-stub/blob/main/src/nvcuda_stub.c): stub implementation
-- [tools/gen_def.py](https://github.com/DanShepherd27/resolve-nvcuda-stub/blob/main/tools/gen_def.py): regenerates the export list for newer Resolve versions
+- [src/nvcuda_stub.c](https://github.com/DanShepherd27/davinci-resolve-21-nvcuda-fix-for-amd-gpu/blob/main/src/nvcuda_stub.c): stub implementation
+- [tools/gen_def.py](https://github.com/DanShepherd27/davinci-resolve-21-nvcuda-fix-for-amd-gpu/blob/main/tools/gen_def.py): regenerates the export list for newer Resolve versions
