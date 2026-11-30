@@ -1,0 +1,19 @@
+# resolve-nvcuda-stub
+
+> Fix for DaVinci Resolve 21 on Windows not starting on AMD Radeon / Intel GPUs (no NVIDIA driver) with "The code execution cannot proceed because nvcuda.dll was not found" or "The procedure entry point cuMemAddressReserve could not be located in the dynamic link library ...\DaVinci Resolve\ggml-cuda.dll". Provides an open-source stub nvcuda.dll (MIT) that lets Resolve start; then GPU Processing Mode can be set to OpenCL.
+
+Key facts:
+- Cause: Resolve 21.2.0.6 statically links Resolve.exe -> llama.dll -> ggml.dll -> ggml-cuda.dll -> nvcuda.dll. nvcuda.dll only ships with NVIDIA display drivers, so Windows refuses to start Resolve on AMD/Intel systems before any GPU setting is read.
+- The cuMemAddressReserve variant means an outdated nvcuda.dll from an old NVIDIA driver is still in C:\Windows\System32; removing it turns the error into "nvcuda.dll was not found".
+- Reinstalling Resolve, updating AMD drivers, or reinstalling Visual C++ runtimes does not help.
+- Fix: download nvcuda.dll from the latest GitHub release, copy it (as administrator) into C:\Program Files\Blackmagic Design\DaVinci Resolve\ next to Resolve.exe, start Resolve, then Preferences > System > Memory and GPU > GPU Processing Mode = OpenCL. Never put it in System32.
+- Every stub function returns CUDA_ERROR_NO_DEVICE, so CUDA-only features stay disabled. Remove the stub before Resolve updates or if an NVIDIA GPU is installed.
+- Unofficial; not affiliated with Blackmagic Design or NVIDIA.
+
+## Docs
+- [README](https://github.com/DanShepherd27/resolve-nvcuda-stub/blob/main/README.md): full guide, FAQ, limitations
+- [Latest release](https://github.com/DanShepherd27/resolve-nvcuda-stub/releases/latest): prebuilt nvcuda.dll + SHA-256, built by GitHub Actions
+
+## Source
+- [src/nvcuda_stub.c](https://github.com/DanShepherd27/resolve-nvcuda-stub/blob/main/src/nvcuda_stub.c): stub implementation
+- [tools/gen_def.py](https://github.com/DanShepherd27/resolve-nvcuda-stub/blob/main/tools/gen_def.py): regenerates the export list for newer Resolve versions
