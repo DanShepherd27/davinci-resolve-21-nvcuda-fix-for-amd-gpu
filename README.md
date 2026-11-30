@@ -3,9 +3,11 @@
 Fix for DaVinci Resolve 21 not starting on Windows PCs **without an NVIDIA graphics card** because of one of these errors:
 
 > **Resolve.exe - System Error**
-> The code execution cannot proceed because **nvcuda.dll** was not found. Reinstalling the program may fix this problem.
+> The code execution cannot proceed because **nvcuda.dll** was not found.
 
-![Resolve.exe - System Error: The code execution cannot proceed because nvcuda.dll was not found. Reinstalling the program may fix this problem.](docs/images/error-nvcuda-dll-not-found.png)
+![Resolve.exe - System Error: The code execution cannot proceed because nvcuda.dll was not found.](docs/images/error-nvcuda-dll-not-found.png)
+
+Windows' generic advice in this dialog to reinstall the program does **not** fix this error. Reinstalling Resolve puts back the same files that need `nvcuda.dll`.
 
 > **Resolve.exe - Entry Point Not Found**
 > The procedure entry point **cuMemAddressReserve** could not be located in the dynamic link library C:\Program Files\Blackmagic Design\DaVinci Resolve\ggml-cuda.dll.
